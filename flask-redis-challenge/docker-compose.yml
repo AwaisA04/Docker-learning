@@ -1,0 +1,12 @@
+
+services:
+  web:
+    build: ./flask
+    ports: 
+      - "5000:5000"
+    depends_on:
+      - myredis
+
+  myredis: 
+    build: ./redis
+    
