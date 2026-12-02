@@ -1,14 +1,19 @@
 from flask import Flask
 import redis
+import os
 
 app = Flask(__name__)
 
+REDIS_HOST= os.getenv("REDIS_HOST", "myredis")
+REDIS_PORT= int(os.getenv("REDIS_PORT", "6379"))
+
 # Connect to Redis
 r = redis.Redis(
-    host="myredis",
-    port=6379,
+    host= REDIS_HOST,
+    port= REDIS_PORT,
     decode_responses=True
 )
+
 
 @app.route('/')
 def welcome():

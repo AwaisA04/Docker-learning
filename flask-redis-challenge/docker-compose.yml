@@ -2,11 +2,23 @@
 services:
   web:
     build: ./flask
-    ports: 
-      - "5000:5000"
     depends_on:
       - myredis
-
+    environment:
+      - REDIS_HOST=myredis
+      - REDIS_PORT=6379
+  nginx:
+    image: nginx:latest
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web
   myredis: 
     build: ./redis
-    
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
